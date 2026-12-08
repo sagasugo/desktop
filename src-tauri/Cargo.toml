@@ -14,11 +14,25 @@ edition = "2021"
 name = "sagasugo_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[profile.release]
+opt-level = 3 
+jlto = true 
+strip = true
+codegen-units = 1
+
+[dependencies.tauri]
+version = "2"
+features = ["cef", "protocol-asset"] 
+default-features = false
+
+[patch.crates-io.tauri]
+git = "https://github.com/tauri-apps/tauri"
+branch = "feat/cef"
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -35,6 +49,6 @@ tauri-plugin-clipboard-manager = "2"
 tauri-plugin-autostart = "2"
 tauri-plugin-prevent-default = "4"
 tauri-plugin-single-instance = "2"
-tauri-plugin-updater = "2"
+# tauri-plugin-updater = "2"
 tauri-plugin-window-state = "2"
 

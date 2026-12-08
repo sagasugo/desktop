@@ -30,6 +30,7 @@
           saved: true,
           meanings: true,
         },
+        limit: 300,
         where: (kanjis, { eq, like, or, and, exists, isNull }) =>
           and(
             kanjiPage.jlpt
